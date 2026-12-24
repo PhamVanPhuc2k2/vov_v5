@@ -1,0 +1,395 @@
+// Toàn bộ chuyển động của site nằm ở đây.
+// Chỉ động vào transform và opacity để cuộn không giật.
+// Máy bật "giảm chuyển động" thì tất cả tự tắt (xem _base.scss).
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+/*=========================================================================== chuyển trang*/
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  // các thanh cố định đứng yên, chỉ phần nội dung chuyển
+  #header {
+    view-transition-name: header;
+  }
+  #player {
+    view-transition-name: player;
+  }
+  #bottom-bar {
+    view-transition-name: bottom-bar;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 0.16s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.42s $ease 0.06s both;
+  }
+  ::view-transition-group(header),
+  ::view-transition-group(player),
+  ::view-transition-group(bottom-bar) {
+    z-index: 2;
+    animation-duration: 0.25s;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/*=========================================================================== hiện dần khi cuộn: js thêm .reveal, tới nơi thêm .in*/
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+
+  &.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s $ease, transform 0.7s $ease;
+    transition-delay: var(--delay, 0ms);
+  }
+}
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.home-top .station-row {
+  animation: rise 0.6s $ease backwards;
+
+  @for $i from 2 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: ($i - 1) * 60ms;
+    }
+  }
+}
+/*=========================================================================== nút, thẻ*/
+.btn,
+.btn-play,
+.btn-icon,
+.btn-text,
+.chip {
+  transition: background 0.25s, color 0.25s, transform 0.35s $ease;
+
+  &:active {
+    transform: scale(0.94);
+    transition-duration: 0.25s, 0.25s, 0.08s;
+  }
+}
+.btn-disc:active {
+  &:before,
+  &:after {
+    transform: scale(0.95);
+  }
+}
+.is-playing > .ic-pause {
+  animation: icon-in 0.3s $ease;
+}
+@keyframes icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.thumb-item img,
+.cover img {
+  transition: transform 0.8s $ease;
+}
+.news-item:hover a.thumb-item img,
+.episode:hover .thumb-item img,
+.lead-news:hover a.thumb-item img {
+  transform: scale(1.04);
+}
+.show-item .cover {
+  transition: transform 0.5s $ease;
+}
+.video-thumb .play {
+  transition: transform 0.4s $ease;
+}
+@media (hover: hover) {
+  .show-item:hover .cover {
+    transform: translateY(-6px);
+  }
+  .video-thumb:hover .play {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+.news-item__title a,
+.episode__title a,
+.rank-list a,
+.series a,
+.link,
+.station-row__name,
+.heading__more,
+.nav__link {
+  transition: color 0.25s, background 0.25s;
+}
+// tập đang phát thì tiêu đề đổi màu
+.episode:has(.btn-play.is-playing) .episode__title,
+.series li:has(.btn-play.is-playing) > a {
+  color: $red-dark;
+}
+.nav__link .icon {
+  transition: transform 0.35s $ease;
+}
+.nav__item:hover .nav__link .icon {
+  transform: rotate(180deg);
+}
+/*=========================================================================== menu con, ô tìm kiếm*/
+.nav__sub {
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.35s $ease, visibility 0s 0.2s;
+}
+.nav__item:hover .nav__sub,
+.nav__item:focus-within .nav__sub {
+  transform: none;
+  transition: opacity 0.2s, transform 0.35s $ease;
+}
+.search-form {
+  transition: opacity 0.22s, transform 0.4s $ease;
+
+  &.hidden {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s;
+  }
+}
+/*=========================================================================== chữ O: quay khi phát, dừng tại chỗ, có sóng lan*/
+.btn-disc:before {
+  animation: disc-spin 8s linear infinite paused;
+}
+.btn-disc.is-playing:before {
+  animation-play-state: running;
+}
+.radio-hero {
+  overflow: hidden;
+
+  .btn-disc {
+    isolation: isolate;
+  }
+  .wave {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 2px solid rgba($white, 0.55);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .is-playing .wave {
+    animation: wave 3.6s ease-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 1.2s;
+    }
+    &:nth-child(3) {
+      animation-delay: 2.4s;
+    }
+  }
+}
+@keyframes wave {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+.is-playing .station-row__name,
+.station-row:has(.is-playing) .station-row__name {
+  color: $red-dark;
+}
+.schedule .is-now .live-dot:before,
+.radio-hero .live-dot:before,
+.player .live-dot:before {
+  animation: blink 1.8s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+/*=========================================================================== đổi kênh*/
+// phần tử chạy lại mỗi khi khối hết hidden
+.radio-hero .wrapper {
+  > div > * {
+    animation: rise 0.6s $ease backwards;
+
+    @for $i from 2 through 5 {
+      &:nth-child(#{$i}) {
+        animation-delay: ($i - 1) * 50ms;
+      }
+    }
+  }
+  > .btn-disc {
+    animation: disc-in 0.7s $ease backwards;
+  }
+}
+@keyframes disc-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+.station-tabs {
+  .wrapper {
+    --pad: 24px;
+    position: relative;
+
+    // một vạch duy nhất trượt giữa các tab
+    &:after {
+      content: "";
+      position: absolute;
+      left: var(--pad);
+      bottom: 0;
+      width: calc((100% - var(--pad) * 2) / 4);
+      height: 4px;
+      background: $red;
+      transform: translateX(calc(var(--i, 0) * 100%));
+      transition: transform 0.5s $ease;
+    }
+  }
+  button[aria-selected="true"] {
+    border-color: transparent;
+  }
+}
+@include maxw(640px) {
+  .station-tabs .wrapper {
+    --pad: 4px;
+  }
+}
+/*=========================================================================== thanh phát và các lớp phủ*/
+.player.is-enter {
+  animation: player-in 0.55s $ease;
+}
+@keyframes player-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+.player:before {
+  transition: width 0.3s linear;
+}
+.is-loading .icon {
+  animation: loading 1s ease-in-out infinite alternate;
+}
+@keyframes loading {
+  to {
+    opacity: 0.2;
+  }
+}
+.toast {
+  animation: toast-in 0.4s $ease;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+}
+.player-full,
+#menu {
+  opacity: 0;
+  transition: transform 0.42s $ease, opacity 0.25s, overlay 0.42s allow-discrete, display 0.42s allow-discrete;
+
+  &::backdrop {
+    opacity: 0;
+    transition: opacity 0.3s, overlay 0.42s allow-discrete, display 0.42s allow-discrete;
+  }
+  &[open] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+
+    &::backdrop {
+      opacity: 1;
+    }
+  }
+}
+.player-full {
+  opacity: 1;
+  transform: translateY(100%);
+
+  // đang kéo bằng tay thì bám theo ngón, không trễ
+  &.is-drag {
+    transition: none;
+  }
+  &__img {
+    transition: transform 0.6s $ease;
+    transform: scale(0.88);
+  }
+  &:has(.js__toggle.is-playing) &__img {
+    transform: none;
+  }
+  &__top,
+  &__img {
+    touch-action: none;
+  }
+}
+#menu {
+  transform: translateX(32px);
+
+  &[open] .menu-list a,
+  &[open] .menu-hotline {
+    animation: menu-in 0.5s $ease backwards;
+
+    @for $i from 1 through 11 {
+      &:nth-child(#{$i}) {
+        animation-delay: 40ms + $i * 22ms;
+      }
+    }
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@starting-style {
+  .player-full[open] {
+    transform: translateY(100%);
+  }
+  #menu[open] {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  .player-full[open]::backdrop,
+  #menu[open]::backdrop {
+    opacity: 0;
+  }
+}
+.range {
+  &::-webkit-slider-thumb {
+    transition: transform 0.25s $ease;
+  }
+  &:hover::-webkit-slider-thumb {
+    transform: scale(1.2);
+  }
+  &:active::-webkit-slider-thumb {
+    transform: scale(1.4);
+  }
+}
+#bottom-bar .icon {
+  transition: transform 0.35s $ease;
+}
+#bottom-bar a:active .icon {
+  transform: scale(0.85);
+}

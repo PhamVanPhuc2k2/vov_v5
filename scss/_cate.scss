@@ -1,0 +1,83 @@
+.page-head {
+  padding-top: 48px;
+
+  &__title {
+    font-size: 2.75rem;
+    font-stretch: 118%;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  &__des {
+    margin-top: 12px;
+    max-width: 60ch;
+    font-size: 1.125rem;
+    color: $muted;
+  }
+  .chips {
+    margin-top: 24px;
+  }
+}
+.cate-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px;
+  align-items: center;
+  margin-top: 36px;
+
+  .news-item__title {
+    margin-top: 0;
+    font-size: 2rem;
+  }
+  .news-item__des {
+    font-size: 1.0625rem;
+  }
+}
+.cate-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 72px;
+  padding-top: 56px;
+}
+.cate-list {
+  .news-item + .news-item {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid $line;
+  }
+}
+.load-more {
+  margin-top: 40px;
+  text-align: center;
+}
+.sidebar > * + * {
+  margin-top: 48px;
+}
+.box-live {
+  padding: 24px;
+  border-radius: $radius;
+  background: $tint;
+
+  .station-row {
+    padding: 10px 0;
+    gap: 14px;
+    border-top: 0;
+
+    &__name {
+      font-size: 1.0625rem;
+    }
+    &__now {
+      font-size: 0.875rem;
+    }
+    .btn-disc {
+      width: 44px;
+      height: 44px;
+
+      &:before,
+      &:after {
+        inset: 10px auto auto 0;
+        width: 44px;
+        height: 44px;
+      }
+    }
+  }
+}

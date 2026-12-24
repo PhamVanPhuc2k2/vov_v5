@@ -1,0 +1,30 @@
+# Giữ nguyên các đường dẫn site cũ đang chặn
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /ennews/
+
+# Bot tìm kiếm AI: cần cho phép để được trích dẫn trong ChatGPT, Claude, Perplexity
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /ennews/
+
+# Bot thu thập để huấn luyện AI: tòa soạn quyết định.
+# Muốn chặn thì thay 3 dòng dưới bằng "Disallow: /", không ảnh hưởng thứ hạng Google.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /ennews/
+
+Sitemap: https://vovgiaothong.vn/sitemap.xml
+Sitemap: https://vovgiaothong.vn/sitemap-news.xml

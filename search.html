@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Tìm kiếm | VOV Giao thông</title>
+    <meta name="description" content="Tìm tin tức và podcast trên VOV Giao thông." />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="./images/svg/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="./images/favicon/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./images/favicon/favicon-192.png" />
+    <link rel="apple-touch-icon" href="./images/favicon/apple-touch-icon.png" />
+    <link rel="preload" href="./fonts/archivo/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/archivo/archivo-vietnamese.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./css/style.css" />
+    
+  </head>
+
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.7l-12-7.6A1 1 0 0 0 7 4.5z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M4.6 10a8 8 0 1 1-.4 4.5"/></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M20 5v5h-5"/><path d="M19.4 10a8 8 0 1 0 .4 4.5"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2h5"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9a4 4 0 0 1 0 6M18.7 6.5a8 8 0 0 1 0 11"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/></symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+      <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h4"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10.5 9.2 4.5 2.8-4.5 2.8z"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7.5h14V12"/></symbol>
+      <symbol id="i-text" viewBox="0 0 24 24"><path d="M3 19 8.5 5 14 19M5 14.5h7M16 19l2.8-7L21.5 19M17 16.8h3.6"/></symbol>
+    </svg>
+    <a href="#main" class="skip-link">Bỏ qua tới nội dung chính</a>
+
+    <!-- header -->
+    <header id="header">
+      <div class="wrapper header-main">
+        <a href="./index.html" class="logo"><img src="./images/logo.svg" alt="VOV Giao thông" width="87" height="52" /></a>
+        <!-- nav pc -->
+        <nav class="nav d-pc" aria-label="Menu chính">
+          <div class="nav__item"><a href="./radio.html" class="nav__link">Nghe đài</a></div>
+          <div class="nav__item"><a href="./podcast.html" class="nav__link">Podcast</a></div>
+          <div class="nav__item">
+            <a href="./cate.html" class="nav__link">Tin tức<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <div class="nav__sub">
+              <a href="./cate.html">Thời sự</a>
+              <a href="./cate.html">Góc nhìn</a>
+              <a href="./cate.html">Đô thị</a>
+              <a href="./cate.html">Xe++</a>
+              <a href="./cate.html">Kinh doanh</a>
+              <a href="./cate.html">Thế giới</a>
+              <a href="./cate.html">Sống++</a>
+              <a href="./cate.html">Diễn đàn</a>
+            </div>
+          </div>
+          <div class="nav__item"><a href="./multimedia.html" class="nav__link">Multimedia</a></div>
+        </nav>
+        <!-- end nav pc -->
+        <div class="header-tool">
+          <button type="button" id="header-btn-search" class="btn-icon" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="search-form"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <button type="button" class="btn btn--red d-pc js__play" data-live data-audio="https://play.vovgiaothong.vn/live/gthn3/playlist.m3u8" data-title="VOV Giao thông Hà Nội" data-show="Trực tiếp" data-cover="./images/svg/favicon.svg" data-link="./radio.html#ha-noi" data-label="trực tiếp kênh Hà Nội" aria-label="Nghe trực tiếp kênh Hà Nội"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe trực tiếp</span></button>
+          <button type="button" class="btn-icon d-mb js_menu_show" aria-label="Mở menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        </div>
+      </div>
+      <form id="search-form" class="search-form hidden" action="./search.html" role="search">
+        <div class="wrapper">
+          <div class="search-box">
+            <input type="search" name="q" placeholder="Tìm tin, podcast, chương trình" aria-label="Từ khóa" autocomplete="off" />
+            <button type="submit" class="btn btn--primary">Tìm</button>
+          </div>
+        </div>
+      </form>
+    </header>
+    <!-- end header -->
+
+    <main id="main">
+      <div id="search-page" class="wrapper">
+        <div class="search-page">
+          <div class="page-head"><h1 class="page-head__title">Tìm kiếm</h1></div>
+          <form action="./search.html" role="search">
+            <div class="search-box">
+              <input type="search" id="q" name="q" placeholder="Tìm tin, podcast, chương trình" aria-label="Từ khóa" autocomplete="off" />
+              <button type="submit" class="btn btn--primary">Tìm</button>
+            </div>
+          </form>
+          <div class="chips" role="group" aria-label="Loại kết quả">
+            <button type="button" class="chip js__type active" data-type="" aria-pressed="true">Tất cả</button>
+            <button type="button" class="chip js__type" data-type="tin" aria-pressed="false">Tin tức</button>
+            <button type="button" class="chip js__type" data-type="podcast" aria-pressed="false">Podcast</button>
+          </div>
+          <p class="js__count text-muted" role="status"></p>
+          <div class="search-result js__queue">
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/58014.jpg" srcset="./images/news/58014-400.webp 400w, ./images/news/58014-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Vì sao hàng loạt dự án giao thông trọng điểm của Hà Nội chậm tiến độ?" width="1200" height="674" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Vì sao hàng loạt dự án giao thông trọng điểm của Hà Nội chậm tiến độ?</a></h2>
+                <div class="news-item__meta"><span>Sự việc</span><time datetime="2026-12-24T08:36:00+07:00">08:36</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/23/suviec2312mp3-1716.mp3" data-title="Vì sao hàng loạt dự án giao thông trọng điểm của Hà Nội chậm tiến độ?" data-show="Sự việc" data-cover="./images/news/58014.jpg" data-link="./podcast_detail.html" data-sec="373" data-label="Vì sao hàng loạt dự án giao thông trọng điểm của Hà Nội chậm tiến độ?" aria-label="Nghe Vì sao hàng loạt dự án giao thông trọng điểm của Hà Nội chậm tiến độ?"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 6 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/58016.jpg" srcset="./images/podcast/58016-400.webp 400w, ./images/podcast/58016-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Quà quê vào phố" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Quà quê vào phố</a></h2>
+                <div class="news-item__meta"><span>Bộ hành qua phố</span><time datetime="2026-12-24T07:43:00+07:00">07:43</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/23/bo-hanh-qua-pho-24122026-511-podcast-1708.mp3" data-title="Quà quê vào phố" data-show="Bộ hành qua phố" data-cover="./images/podcast/58016.jpg" data-link="./podcast_detail.html" data-sec="311" data-label="Quà quê vào phố" aria-label="Nghe Quà quê vào phố"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 5 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/58017.jpg" srcset="./images/news/58017-400.webp 400w, ./images/news/58017-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Cấm tuyệt đối thuốc lá nơi học đường, bảo vệ người trẻ từ sớm" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Cấm tuyệt đối thuốc lá nơi học đường, bảo vệ người trẻ từ sớm</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-24T06:52:00+07:00">06:52</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/23/phong-su-ps-gcd-chieu-23122026-529-1727.mp3" data-title="Cấm tuyệt đối thuốc lá nơi học đường, bảo vệ người trẻ từ sớm" data-show="Dân sinh" data-cover="./images/news/58017.jpg" data-link="./detail.html" data-sec="329" data-label="Cấm tuyệt đối thuốc lá nơi học đường, bảo vệ người trẻ từ sớm" aria-label="Nghe Cấm tuyệt đối thuốc lá nơi học đường, bảo vệ người trẻ từ sớm"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 5 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/58010.jpg" srcset="./images/news/58010-400.webp 400w, ./images/news/58010-678.webp 678w" sizes="(max-width: 640px) 50vw, 400px" alt="Xử phạt lũy kế vi phạm giao thông: Cảnh cáo lần đầu, tăng nặng nếu tái phạm" width="678" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Xử phạt lũy kế vi phạm giao thông: Cảnh cáo lần đầu, tăng nặng nếu tái phạm</a></h2>
+                <div class="news-item__meta"><span>Đối thoại</span><time datetime="2026-12-24T06:02:00+07:00">06:02</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/23/doi-thoai-ps-23122026-647-1447.mp3" data-title="Xử phạt lũy kế vi phạm giao thông: Cảnh cáo lần đầu, tăng nặng nếu tái phạm" data-show="Đối thoại" data-cover="./images/news/58010.jpg" data-link="./podcast_detail.html" data-sec="407" data-label="Xử phạt lũy kế vi phạm giao thông: Cảnh cáo lần đầu, tăng nặng nếu tái phạm" aria-label="Nghe Xử phạt lũy kế vi phạm giao thông: Cảnh cáo lần đầu, tăng nặng nếu tái phạm"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 7 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/58024.jpg" srcset="./images/news/58024-400.webp 400w, ./images/news/58024-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Đài Tiếng nói Việt Nam tiếp tục đổi mới mạnh mẽ đáp ứng yêu cầu tình hình mới" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Đài Tiếng nói Việt Nam tiếp tục đổi mới mạnh mẽ đáp ứng yêu cầu tình hình mới</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-23T22:15:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/58020.jpg" srcset="./images/news/58020-400.webp 400w, ./images/news/58020-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Hoàn tất đàm phán ART Việt Nam - Hoa Kỳ: Củng cố niềm tin, tìm cơ hội đón dòng vốn FDI" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Hoàn tất đàm phán ART Việt Nam - Hoa Kỳ: Củng cố niềm tin, tìm cơ hội đón dòng vốn FDI</a></h2>
+                <div class="news-item__meta"><span>Tài chính - Thị trường</span><time datetime="2026-12-23T20:26:00+07:00">23/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/23/chieu-23122026-chuyen-dong-thi-truong-636-1906.mp3" data-title="Hoàn tất đàm phán ART Việt Nam - Hoa Kỳ: Củng cố niềm tin, tìm cơ hội đón dòng vốn FDI" data-show="Tài chính - Thị trường" data-cover="./images/news/58020.jpg" data-link="./detail.html" data-sec="396" data-label="Hoàn tất đàm phán ART Việt Nam - Hoa Kỳ: Củng cố niềm tin, tìm cơ hội đón dòng vốn FDI" aria-label="Nghe Hoàn tất đàm phán ART Việt Nam - Hoa Kỳ: Củng cố niềm tin, tìm cơ hội đón dòng vốn FDI"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 7 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57955.jpg" srcset="./images/news/57955-400.webp 400w, ./images/news/57955-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Ô tô đời 2019 còn hạn đăng kiểm, có phải đi kiểm định lại từ 01/01/2027?" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Ô tô đời 2019 còn hạn đăng kiểm, có phải đi kiểm định lại từ 01/01/2027?</a></h2>
+                <div class="news-item__meta"><span>Nên biết</span><time datetime="2026-12-23T18:42:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57830.jpg" srcset="./images/news/57830-400.webp 400w, ./images/news/57830-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Uống bia tối hôm trước, sáng hôm sau lái xe vẫn bị phạt tới 40 triệu đồng?" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Uống bia tối hôm trước, sáng hôm sau lái xe vẫn bị phạt tới 40 triệu đồng?</a></h2>
+                <div class="news-item__meta"><span>Nên biết</span><time datetime="2026-12-23T18:17:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/58011.jpg" srcset="./images/news/58011-400.webp 400w, ./images/news/58011-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Dự án cầu cạn xuyên rừng Mã Đà, cần nguồn cát, đá cường độ cao" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Dự án cầu cạn xuyên rừng Mã Đà, cần nguồn cát, đá cường độ cao</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-23T17:40:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57923.jpg" srcset="./images/news/57923-400.webp 400w, ./images/news/57923-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Kinh nghiệm ngăn ngừa tai nạn giao thông trước cổng trường ở Canada" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Kinh nghiệm ngăn ngừa tai nạn giao thông trước cổng trường ở Canada</a></h2>
+                <div class="news-item__meta"><span>Thế Giới</span><time datetime="2026-12-23T17:25:00+07:00">23/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/22/the-gioi-giao-thong-so-ps-chieu-23122026-718-1558.mp3" data-title="Kinh nghiệm ngăn ngừa tai nạn giao thông trước cổng trường ở Canada" data-show="Thế Giới" data-cover="./images/news/57923.jpg" data-link="./detail.html" data-sec="438" data-label="Kinh nghiệm ngăn ngừa tai nạn giao thông trước cổng trường ở Canada" aria-label="Nghe Kinh nghiệm ngăn ngừa tai nạn giao thông trước cổng trường ở Canada"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 7 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/58013.jpg" srcset="./images/news/58013-400.webp 400w, ./images/news/58013-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Tàu trật bánh giờ cao điểm sáng tại Tokyo, ít nhất 5 người bị thương" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Tàu trật bánh giờ cao điểm sáng tại Tokyo, ít nhất 5 người bị thương</a></h2>
+                <div class="news-item__meta"><span>Thế Giới</span><time datetime="2026-12-23T16:35:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/58001.jpg" srcset="./images/news/58001-400.webp 400w, ./images/news/58001-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Cần Thơ dọn hết ngổn ngang công trình xây dựng để đón Tết" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Cần Thơ dọn hết ngổn ngang công trình xây dựng để đón Tết</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-23T16:32:00+07:00">23/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/23/thanh-pham-ps-gcd-sang-23122026-6p28_-can-tho-don-het-ngon-ngang-cong-trinh-xay-dung-de-don-tet-1247.mp3" data-title="Cần Thơ dọn hết ngổn ngang công trình xây dựng để đón Tết" data-show="Dân sinh" data-cover="./images/news/58001.jpg" data-link="./detail.html" data-sec="387" data-label="Cần Thơ dọn hết ngổn ngang công trình xây dựng để đón Tết" aria-label="Nghe Cần Thơ dọn hết ngổn ngang công trình xây dựng để đón Tết"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 6 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57998.jpg" srcset="./images/news/57998-400.webp 400w, ./images/news/57998-720.webp 720w" sizes="(max-width: 640px) 50vw, 400px" alt="Phạt 19 triệu đồng tài xế ô tô lái xe 7 chỗ chở 12 học sinh" width="720" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Phạt 19 triệu đồng tài xế ô tô lái xe 7 chỗ chở 12 học sinh</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-23T15:46:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/58007.jpg" srcset="./images/news/58007-400.webp 400w, ./images/news/58007-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Mở rộng 3 đoạn cao tốc Bắc - Nam lên 6 làn xe: Dự kiến cần gần 28.000 tỷ đồng" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Mở rộng 3 đoạn cao tốc Bắc - Nam lên 6 làn xe: Dự kiến cần gần 28.000 tỷ đồng</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-23T14:45:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57995.jpg" srcset="./images/news/57995-400.webp 400w, ./images/news/57995-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Phê duyệt phương án tổ chức giao thông cao tốc Cao Bồ - Mai Sơn sau mở rộng" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Phê duyệt phương án tổ chức giao thông cao tốc Cao Bồ - Mai Sơn sau mở rộng</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-23T14:25:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57994.jpg" srcset="./images/news/57994-400.webp 400w, ./images/news/57994-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Lên ô tô từ xe máy, người mua VinFast VF 5 nhận ưu đãi kép dịp cuối năm" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Lên ô tô từ xe máy, người mua VinFast VF 5 nhận ưu đãi kép dịp cuối năm</a></h2>
+                <div class="news-item__meta"><span>Tin xe</span><time datetime="2026-12-23T14:11:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57993.jpg" srcset="./images/news/57993-400.webp 400w, ./images/news/57993-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Tín dụng 2026 tăng 15,5%, ngành Ngân hàng giữ vững ổn định vĩ mô và mở rộng dư địa cho hạ tầng, an sinh" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Tín dụng 2026 tăng 15,5%, ngành Ngân hàng giữ vững ổn định vĩ mô và mở rộng dư địa cho hạ tầng, an sinh</a></h2>
+                <div class="news-item__meta"><span>Tài chính - Thị trường</span><time datetime="2026-12-23T13:55:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57977.jpg" srcset="./images/news/57977-400.webp 400w, ./images/news/57977-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Cận Tết, doanh nghiệp tăng tốc sản xuất, siêu thị tăng giá trị khuyến mãi" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Cận Tết, doanh nghiệp tăng tốc sản xuất, siêu thị tăng giá trị khuyến mãi</a></h2>
+                <div class="news-item__meta"><span>Tài chính - Thị trường</span><time datetime="2026-12-23T09:03:00+07:00">23/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/23/sang-23122026-go-cua-san-501-0830.mp3" data-title="Cận Tết, doanh nghiệp tăng tốc sản xuất, siêu thị tăng giá trị khuyến mãi" data-show="Tài chính - Thị trường" data-cover="./images/news/57977.jpg" data-link="./detail.html" data-sec="301" data-label="Cận Tết, doanh nghiệp tăng tốc sản xuất, siêu thị tăng giá trị khuyến mãi" aria-label="Nghe Cận Tết, doanh nghiệp tăng tốc sản xuất, siêu thị tăng giá trị khuyến mãi"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 5 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57959.jpg" srcset="./images/news/57959-400.webp 400w, ./images/news/57959-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Vùng phát thải thấp sau 6 tháng thí điểm: Hiệu quả bước đầu và bài toán mở rộng từ 2027" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Vùng phát thải thấp sau 6 tháng thí điểm: Hiệu quả bước đầu và bài toán mở rộng từ 2027</a></h2>
+                <div class="news-item__meta"><span>Giao thông</span><time datetime="2026-12-23T08:45:00+07:00">23/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/22/phong-su-gcd-chieu-2212-vung-phat-thai-thap-614-2132.mp3" data-title="Vùng phát thải thấp sau 6 tháng thí điểm: Hiệu quả bước đầu và bài toán mở rộng từ 2027" data-show="Giao thông" data-cover="./images/news/57959.jpg" data-link="./detail.html" data-sec="374" data-label="Vùng phát thải thấp sau 6 tháng thí điểm: Hiệu quả bước đầu và bài toán mở rộng từ 2027" aria-label="Nghe Vùng phát thải thấp sau 6 tháng thí điểm: Hiệu quả bước đầu và bài toán mở rộng từ 2027"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 6 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57953.jpg" srcset="./images/news/57953-400.webp 400w, ./images/news/57953-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Bữa cơm của Liêm Pha" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Bữa cơm của Liêm Pha</a></h2>
+                <div class="news-item__meta"><span>Chuyện hôm nay</span><time datetime="2026-12-23T08:22:00+07:00">23/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/22/chuyen-hom-nay-so-77-ps-23122026-528-1956.mp3" data-title="Bữa cơm của Liêm Pha" data-show="Chuyện hôm nay" data-cover="./images/news/57953.jpg" data-link="./podcast_detail.html" data-sec="328" data-label="Bữa cơm của Liêm Pha" aria-label="Nghe Bữa cơm của Liêm Pha"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 5 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57960.jpg" srcset="./images/news/57960-400.webp 400w, ./images/news/57960-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Bản tin Nhà chức trách ngày 23/12: Hà Nội điều chỉnh giao thông đường Nguyễn Trãi" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Bản tin Nhà chức trách ngày 23/12: Hà Nội điều chỉnh giao thông đường Nguyễn Trãi</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-23T08:20:00+07:00">23/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/23/ban-tin-nha-chuc-trach-0819.mp3" data-title="Bản tin Nhà chức trách ngày 23/12: Hà Nội điều chỉnh giao thông đường Nguyễn Trãi" data-show="Dân sinh" data-cover="./images/news/57960.jpg" data-link="./detail.html" data-sec="316" data-label="Bản tin Nhà chức trách ngày 23/12: Hà Nội điều chỉnh giao thông đường Nguyễn Trãi" aria-label="Nghe Bản tin Nhà chức trách ngày 23/12: Hà Nội điều chỉnh giao thông đường Nguyễn Trãi"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 5 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57963.jpg" srcset="./images/news/57963-400.webp 400w, ./images/news/57963-720.webp 720w" sizes="(max-width: 640px) 50vw, 400px" alt="Bộ GD&amp;ĐT dự kiến tiếp tục giữ thi lớp 10 chuyên theo từng môn" width="720" height="404" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Bộ GD&amp;ĐT dự kiến tiếp tục giữ thi lớp 10 chuyên theo từng môn</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-23T08:02:00+07:00">23/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57867.jpg" srcset="./images/podcast/57867-400.webp 400w, ./images/podcast/57867-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Về Long Mỹ, trải nghiệm nghề đan mê bồ" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Về Long Mỹ, trải nghiệm nghề đan mê bồ</a></h2>
+                <div class="news-item__meta"><span>Chu du 3260</span><time datetime="2026-12-23T07:03:00+07:00">23/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/21/chu-du-3260-21122026-ve-long-my-trai-nghiem-nghe-dan-me-bo-2044.mp3" data-title="Về Long Mỹ, trải nghiệm nghề đan mê bồ" data-show="Chu du 3260" data-cover="./images/podcast/57867.jpg" data-link="./podcast_detail.html" data-sec="688" data-label="Về Long Mỹ, trải nghiệm nghề đan mê bồ" aria-label="Nghe Về Long Mỹ, trải nghiệm nghề đan mê bồ"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 11 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57946.jpg" srcset="./images/news/57946-400.webp 400w, ./images/news/57946-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Đón khách du lịch mùa Tết: Mở lối giao thông, chặn bẫy lừa đảo" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Đón khách du lịch mùa Tết: Mở lối giao thông, chặn bẫy lừa đảo</a></h2>
+                <div class="news-item__meta"><span>Đối thoại</span><time datetime="2026-12-23T06:05:00+07:00">23/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/22/doi-thoai-22122026-0542-1611.mp3" data-title="Đón khách du lịch mùa Tết: Mở lối giao thông, chặn bẫy lừa đảo" data-show="Đối thoại" data-cover="./images/news/57946.jpg" data-link="./podcast_detail.html" data-sec="342" data-label="Đón khách du lịch mùa Tết: Mở lối giao thông, chặn bẫy lừa đảo" aria-label="Nghe Đón khách du lịch mùa Tết: Mở lối giao thông, chặn bẫy lừa đảo"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 6 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57947.jpg" srcset="./images/news/57947-400.webp 400w, ./images/news/57947-720.webp 720w" sizes="(max-width: 640px) 50vw, 400px" alt="Lịch nghỉ Tết Nguyên đán 2027 của học sinh 7 tỉnh thành, có nơi nghỉ 14 ngày" width="720" height="405" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Lịch nghỉ Tết Nguyên đán 2027 của học sinh 7 tỉnh thành, có nơi nghỉ 14 ngày</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-22T20:53:00+07:00">22/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57948.jpg" srcset="./images/news/57948-400.webp 400w, ./images/news/57948-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Tân Cảng Sài Gòn ra mắt ePort New: Giảm 38% thao tác, hướng tới hệ sinh thái số eSNP" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Tân Cảng Sài Gòn ra mắt ePort New: Giảm 38% thao tác, hướng tới hệ sinh thái số eSNP</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-22T20:50:00+07:00">22/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57956.jpg" srcset="./images/news/57956-400.webp 400w, ./images/news/57956-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Từ 01/01/2027, ô tô không còn tem đăng kiểm, CSGT kiểm tra cách nào?" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Từ 01/01/2027, ô tô không còn tem đăng kiểm, CSGT kiểm tra cách nào?</a></h2>
+                <div class="news-item__meta"><span>Nên biết</span><time datetime="2026-12-22T20:47:00+07:00">22/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57901.jpg" srcset="./images/podcast/57901-400.webp 400w, ./images/podcast/57901-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Dấu xưa kênh, rạch (Bài 31): Sức sống bên dòng Mương Lộ" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Dấu xưa kênh, rạch (Bài 31): Sức sống bên dòng Mương Lộ</a></h2>
+                <div class="news-item__meta"><span>Người cũ cảnh xưa</span><time datetime="2026-12-22T18:06:00+07:00">22/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/21/thanh-pham-nccx-ngay-19122026-12p01_-suc-song-ben-dong-muong-lo-2151.mp3" data-title="Dấu xưa kênh, rạch (Bài 31): Sức sống bên dòng Mương Lộ" data-show="Người cũ cảnh xưa" data-cover="./images/podcast/57901.jpg" data-link="./podcast_detail.html" data-sec="720" data-label="Dấu xưa kênh, rạch (Bài 31): Sức sống bên dòng Mương Lộ" aria-label="Nghe Dấu xưa kênh, rạch (Bài 31): Sức sống bên dòng Mương Lộ"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 12 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57938.jpg" srcset="./images/news/57938-400.webp 400w, ./images/news/57938-594.webp 594w" sizes="(max-width: 640px) 50vw, 400px" alt="Từ 01/01/2027, Hà Nội cấm xe ôm công nghệ chạy xăng khu vực nào?" width="594" height="333" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Từ 01/01/2027, Hà Nội cấm xe ôm công nghệ chạy xăng khu vực nào?</a></h2>
+                <div class="news-item__meta"><span>Nên biết</span><time datetime="2026-12-22T14:28:00+07:00">22/12</time></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57903.jpg" srcset="./images/podcast/57903-400.webp 400w, ./images/podcast/57903-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Đường tàu nối hai chiều lịch sử (Bài 4): Men theo đường tàu" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Đường tàu nối hai chiều lịch sử (Bài 4): Men theo đường tàu</a></h2>
+                <div class="news-item__meta"><span>Bộ hành qua phố</span><time datetime="2026-12-22T11:40:00+07:00">22/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/21/men-theo-duong-tau-2212-2133.mp3" data-title="Đường tàu nối hai chiều lịch sử (Bài 4): Men theo đường tàu" data-show="Bộ hành qua phố" data-cover="./images/podcast/57903.jpg" data-link="./podcast_detail.html" data-sec="343" data-label="Đường tàu nối hai chiều lịch sử (Bài 4): Men theo đường tàu" aria-label="Nghe Đường tàu nối hai chiều lịch sử (Bài 4): Men theo đường tàu"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 6 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57877.jpg" srcset="./images/news/57877-400.webp 400w, ./images/news/57877-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Doanh nghiệp cần chủ động chi phí tuân thủ để tránh rủi ro" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Doanh nghiệp cần chủ động chi phí tuân thủ để tránh rủi ro</a></h2>
+                <div class="news-item__meta"><span>Đối thoại</span><time datetime="2026-12-22T06:05:00+07:00">22/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/21/doithoai-2112-6p52s-1517.mp3" data-title="Doanh nghiệp cần chủ động chi phí tuân thủ để tránh rủi ro" data-show="Đối thoại" data-cover="./images/news/57877.jpg" data-link="./podcast_detail.html" data-sec="596" data-label="Doanh nghiệp cần chủ động chi phí tuân thủ để tránh rủi ro" aria-label="Nghe Doanh nghiệp cần chủ động chi phí tuân thủ để tránh rủi ro"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 10 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57865.jpg" srcset="./images/news/57865-400.webp 400w, ./images/news/57865-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Taxi bay: Vì sao giấc mơ bầu trời chưa thể cất cánh?" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Taxi bay: Vì sao giấc mơ bầu trời chưa thể cất cánh?</a></h2>
+                <div class="news-item__meta"><span>Thế Giới</span><time datetime="2026-12-21T16:10:00+07:00">21/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/21/the-gioi-giao-thong-ps-chieu-21122026-645-1016.mp3" data-title="Taxi bay: Vì sao giấc mơ bầu trời chưa thể cất cánh?" data-show="Thế Giới" data-cover="./images/news/57865.jpg" data-link="./detail.html" data-sec="405" data-label="Taxi bay: Vì sao giấc mơ bầu trời chưa thể cất cánh?" aria-label="Nghe Taxi bay: Vì sao giấc mơ bầu trời chưa thể cất cánh?"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 7 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57860.jpg" srcset="./images/news/57860-400.webp 400w, ./images/news/57860-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Đề xuất đánh thuế đất bỏ hoang, sẽ chống lãng phí tài nguyên?" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Đề xuất đánh thuế đất bỏ hoang, sẽ chống lãng phí tài nguyên?</a></h2>
+                <div class="news-item__meta"><span>Dự thảo trên tay</span><time datetime="2026-12-21T15:38:00+07:00">21/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/21/du-thao-tren-tay-ps-21-12-2026-1224-0917.mp3" data-title="Đề xuất đánh thuế đất bỏ hoang, sẽ chống lãng phí tài nguyên?" data-show="Dự thảo trên tay" data-cover="./images/news/57860.jpg" data-link="./detail.html" data-sec="744" data-label="Đề xuất đánh thuế đất bỏ hoang, sẽ chống lãng phí tài nguyên?" aria-label="Nghe Đề xuất đánh thuế đất bỏ hoang, sẽ chống lãng phí tài nguyên?"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 12 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57838.jpg" srcset="./images/news/57838-400.webp 400w, ./images/news/57838-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="TP.HCM: Bãi xe ngầm – Quy hoạch nhiều năm, bao giờ thành hiện thực?" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">TP.HCM: Bãi xe ngầm – Quy hoạch nhiều năm, bao giờ thành hiện thực?</a></h2>
+                <div class="news-item__meta"><span>Sự việc</span><time datetime="2026-12-21T09:50:00+07:00">21/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/20/s1-2145.mp3" data-title="TP.HCM: Bãi xe ngầm – Quy hoạch nhiều năm, bao giờ thành hiện thực?" data-show="Sự việc" data-cover="./images/news/57838.jpg" data-link="./podcast_detail.html" data-sec="429" data-label="TP.HCM: Bãi xe ngầm – Quy hoạch nhiều năm, bao giờ thành hiện thực?" aria-label="Nghe TP.HCM: Bãi xe ngầm – Quy hoạch nhiều năm, bao giờ thành hiện thực?"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 7 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57797.jpg" srcset="./images/news/57797-400.webp 400w, ./images/news/57797-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Miễn phí chưa phải yếu tố tiên quyết thu hút người dân sử dụng xe buýt" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Miễn phí chưa phải yếu tố tiên quyết thu hút người dân sử dụng xe buýt</a></h2>
+                <div class="news-item__meta"><span>Sự việc</span><time datetime="2026-12-21T06:51:00+07:00">21/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/18/su-viec-va-goc-nhin-ps-chieu-t6-18122026-942-1726.mp3" data-title="Miễn phí chưa phải yếu tố tiên quyết thu hút người dân sử dụng xe buýt" data-show="Sự việc" data-cover="./images/news/57797.jpg" data-link="./podcast_detail.html" data-sec="583" data-label="Miễn phí chưa phải yếu tố tiên quyết thu hút người dân sử dụng xe buýt" aria-label="Nghe Miễn phí chưa phải yếu tố tiên quyết thu hút người dân sử dụng xe buýt"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 10 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57765.jpg" srcset="./images/podcast/57765-400.webp 400w, ./images/podcast/57765-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Muốn tỉa vài cành đước trước sân nhà cũng phải xin giấy phép" width="800" height="449" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Muốn tỉa vài cành đước trước sân nhà cũng phải xin giấy phép</a></h2>
+                <div class="news-item__meta"><span>Biển giữ gì</span><time datetime="2026-12-20T16:47:00+07:00">20/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/18/bien-giu-gi-so-20-ps-podcast-1812-ps-fm-201220261601-0714.mp3" data-title="Muốn tỉa vài cành đước trước sân nhà cũng phải xin giấy phép" data-show="Biển giữ gì" data-cover="./images/podcast/57765.jpg" data-link="./podcast_detail.html" data-sec="962" data-label="Muốn tỉa vài cành đước trước sân nhà cũng phải xin giấy phép" aria-label="Nghe Muốn tỉa vài cành đước trước sân nhà cũng phải xin giấy phép"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 16 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57834.jpg" srcset="./images/news/57834-400.webp 400w, ./images/news/57834-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Sau 10 năm nhường đất Vành đai 2, cử tri Hà Nội mong Nhà ga S8.17 hạn chế thu hồi đất" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Sau 10 năm nhường đất Vành đai 2, cử tri Hà Nội mong Nhà ga S8.17 hạn chế thu hồi đất</a></h2>
+                <div class="news-item__meta"><span>Dân sinh</span><time datetime="2026-12-20T09:15:00+07:00">20/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/20/phong-su-01-ps-gcd-sang-20122026-7p51s-0726.mp3" data-title="Sau 10 năm nhường đất Vành đai 2, cử tri Hà Nội mong Nhà ga S8.17 hạn chế thu hồi đất" data-show="Dân sinh" data-cover="./images/news/57834.jpg" data-link="./detail.html" data-sec="471" data-label="Sau 10 năm nhường đất Vành đai 2, cử tri Hà Nội mong Nhà ga S8.17 hạn chế thu hồi đất" aria-label="Nghe Sau 10 năm nhường đất Vành đai 2, cử tri Hà Nội mong Nhà ga S8.17 hạn chế thu hồi đất"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 8 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57799.jpg" srcset="./images/podcast/57799-400.webp 400w, ./images/podcast/57799-798.webp 798w" sizes="(max-width: 640px) 50vw, 400px" alt="Chuyện ở phố 19-12" width="798" height="449" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Chuyện ở phố 19-12</a></h2>
+                <div class="news-item__meta"><span>Podcast</span><time datetime="2026-12-19T20:29:00+07:00">19/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/18/2-1758.mp3" data-title="Chuyện ở phố 19-12" data-show="Podcast" data-cover="./images/podcast/57799.jpg" data-link="./podcast_detail.html" data-sec="334" data-label="Chuyện ở phố 19-12" aria-label="Nghe Chuyện ở phố 19-12"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 6 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57811.jpg" srcset="./images/news/57811-400.webp 400w, ./images/news/57811-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Lời kêu gọi Toàn quốc kháng chiến, từ Hà Nội 60 ngày đêm khói lửa đến khí phách Việt Nam hôm nay" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Lời kêu gọi Toàn quốc kháng chiến, từ Hà Nội 60 ngày đêm khói lửa đến khí phách Việt Nam hôm nay</a></h2>
+                <div class="news-item__meta"><span>Diễn đàn</span><time datetime="2026-12-19T09:22:00+07:00">19/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/19/dien-dan-19122026-1632.mp3" data-title="Lời kêu gọi Toàn quốc kháng chiến, từ Hà Nội 60 ngày đêm khói lửa đến khí phách Việt Nam hôm nay" data-show="Diễn đàn" data-cover="./images/news/57811.jpg" data-link="./podcast_detail.html" data-sec="3687" data-label="Lời kêu gọi Toàn quốc kháng chiến, từ Hà Nội 60 ngày đêm khói lửa đến khí phách Việt Nam hôm nay" aria-label="Nghe Lời kêu gọi Toàn quốc kháng chiến, từ Hà Nội 60 ngày đêm khói lửa đến khí phách Việt Nam hôm nay"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 61 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57798.jpg" srcset="./images/podcast/57798-400.webp 400w, ./images/podcast/57798-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Hà Nội, từ những con phố mùa đông lịch sử (Kỳ 3): Những địa chỉ đỏ và ký ức không quên" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Hà Nội, từ những con phố mùa đông lịch sử (Kỳ 3): Những địa chỉ đỏ và ký ức không quên</a></h2>
+                <div class="news-item__meta"><span>Podcast</span><time datetime="2026-12-19T07:02:00+07:00">19/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/18/1-1751.mp3" data-title="Hà Nội, từ những con phố mùa đông lịch sử (Kỳ 3): Những địa chỉ đỏ và ký ức không quên" data-show="Podcast" data-cover="./images/podcast/57798.jpg" data-link="./podcast_detail.html" data-sec="733" data-label="Hà Nội, từ những con phố mùa đông lịch sử (Kỳ 3): Những địa chỉ đỏ và ký ức không quên" aria-label="Nghe Hà Nội, từ những con phố mùa đông lịch sử (Kỳ 3): Những địa chỉ đỏ và ký ức không quên"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 12 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57775.jpg" srcset="./images/news/57775-400.webp 400w, ./images/news/57775-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="500 ngày đêm tìm kiếm hài cốt liệt sĩ: Hành trình tri ân từ những tấm lòng tự nguyện" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">500 ngày đêm tìm kiếm hài cốt liệt sĩ: Hành trình tri ân từ những tấm lòng tự nguyện</a></h2>
+                <div class="news-item__meta"><span>Diễn đàn</span><time datetime="2026-12-18T12:37:00+07:00">18/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/18/toa-dam-500-ngay-dem-ps-18122026-1416.mp3" data-title="500 ngày đêm tìm kiếm hài cốt liệt sĩ: Hành trình tri ân từ những tấm lòng tự nguyện" data-show="Diễn đàn" data-cover="./images/news/57775.jpg" data-link="./podcast_detail.html" data-sec="3813" data-label="500 ngày đêm tìm kiếm hài cốt liệt sĩ: Hành trình tri ân từ những tấm lòng tự nguyện" aria-label="Nghe 500 ngày đêm tìm kiếm hài cốt liệt sĩ: Hành trình tri ân từ những tấm lòng tự nguyện"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 64 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57632.jpg" srcset="./images/podcast/57632-400.webp 400w, ./images/podcast/57632-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Khi lời hứa lớn hơn bằng chứng" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Khi lời hứa lớn hơn bằng chứng</a></h2>
+                <div class="news-item__meta"><span>Biển giữ gì</span><time datetime="2026-12-18T09:27:00+07:00">18/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/15/bien-giu-gi-so-19-ps-podcast-1512-ps-fm-18122026-13p30s-0753.mp3" data-title="Khi lời hứa lớn hơn bằng chứng" data-show="Biển giữ gì" data-cover="./images/podcast/57632.jpg" data-link="./podcast_detail.html" data-sec="810" data-label="Khi lời hứa lớn hơn bằng chứng" aria-label="Nghe Khi lời hứa lớn hơn bằng chứng"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 14 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57706.jpg" srcset="./images/news/57706-400.webp 400w, ./images/news/57706-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Thiết kế vỉa hè ra sao trong mô hình “thành phố bọt biển” ở Hà Nội để chống úng ngập?" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Thiết kế vỉa hè ra sao trong mô hình “thành phố bọt biển” ở Hà Nội để chống úng ngập?</a></h2>
+                <div class="news-item__meta"><span>Diễn đàn</span><time datetime="2026-12-17T14:59:00+07:00">17/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/17/dien-dan-ps-17122026-5750-1444.mp3" data-title="Thiết kế vỉa hè ra sao trong mô hình “thành phố bọt biển” ở Hà Nội để chống úng ngập?" data-show="Diễn đàn" data-cover="./images/news/57706.jpg" data-link="./podcast_detail.html" data-sec="3470" data-label="Thiết kế vỉa hè ra sao trong mô hình “thành phố bọt biển” ở Hà Nội để chống úng ngập?" aria-label="Nghe Thiết kế vỉa hè ra sao trong mô hình “thành phố bọt biển” ở Hà Nội để chống úng ngập?"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 58 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57637.jpg" srcset="./images/podcast/57637-400.webp 400w, ./images/podcast/57637-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Phố hoa và những phận đời xa xứ" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Phố hoa và những phận đời xa xứ</a></h2>
+                <div class="news-item__meta"><span>Podcast</span><time datetime="2026-12-17T10:05:00+07:00">17/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/15/songosg1512-0911.mp3" data-title="Phố hoa và những phận đời xa xứ" data-show="Podcast" data-cover="./images/podcast/57637.jpg" data-link="./podcast_detail.html" data-sec="266" data-label="Phố hoa và những phận đời xa xứ" aria-label="Nghe Phố hoa và những phận đời xa xứ"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 4 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57711.jpg" srcset="./images/podcast/57711-400.webp 400w, ./images/podcast/57711-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Ngẩng đầu nhìn phố" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Ngẩng đầu nhìn phố</a></h2>
+                <div class="news-item__meta"><span>Bộ hành qua phố</span><time datetime="2026-12-17T09:30:00+07:00">17/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/16/bo-hanh-qua-pho-17122026-556-podcast-1711.mp3" data-title="Ngẩng đầu nhìn phố" data-show="Bộ hành qua phố" data-cover="./images/podcast/57711.jpg" data-link="./podcast_detail.html" data-sec="357" data-label="Ngẩng đầu nhìn phố" aria-label="Nghe Ngẩng đầu nhìn phố"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 6 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57730.jpg" srcset="./images/news/57730-400.webp 400w, ./images/news/57730-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Thu phí phương tiện vào khu vực ùn tắc, nên hay không?" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Thu phí phương tiện vào khu vực ùn tắc, nên hay không?</a></h2>
+                <div class="news-item__meta"><span>Sự việc</span><time datetime="2026-12-17T08:31:00+07:00">17/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/16/suviec1612-2040.mp3" data-title="Thu phí phương tiện vào khu vực ùn tắc, nên hay không?" data-show="Sự việc" data-cover="./images/news/57730.jpg" data-link="./podcast_detail.html" data-sec="271" data-label="Thu phí phương tiện vào khu vực ùn tắc, nên hay không?" aria-label="Nghe Thu phí phương tiện vào khu vực ùn tắc, nên hay không?"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 5 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="podcast">
+              <a href="./podcast_detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/podcast/57667.jpg" srcset="./images/podcast/57667-400.webp 400w, ./images/podcast/57667-800.webp 800w" sizes="(max-width: 640px) 50vw, 400px" alt="Bình yên trên mỗi chuyến tàu du lịch vượt sông" width="800" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./podcast_detail.html">Bình yên trên mỗi chuyến tàu du lịch vượt sông</a></h2>
+                <div class="news-item__meta"><span>Podcast</span><time datetime="2026-12-16T09:59:00+07:00">16/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/16/thanh-pham-dnsn-ngay-11122026-8p10_-binh-yen-tren-moi-chuyen-tau-du-lich-vuot-song-0654.mp3" data-title="Bình yên trên mỗi chuyến tàu du lịch vượt sông" data-show="Podcast" data-cover="./images/podcast/57667.jpg" data-link="./podcast_detail.html" data-sec="489" data-label="Bình yên trên mỗi chuyến tàu du lịch vượt sông" aria-label="Nghe Bình yên trên mỗi chuyến tàu du lịch vượt sông"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 8 phút</span></button></div>
+              </div>
+            </article>
+            <article class="news-item news-item--row" data-type="tin">
+              <a href="./detail.html" class="thumb-item thumb-5x3" tabindex="-1" aria-hidden="true"><img src="./images/news/57595.jpg" srcset="./images/news/57595-400.webp 400w, ./images/news/57595-780.webp 780w" sizes="(max-width: 640px) 50vw, 400px" alt="Rút ngắn thời gian cấp phép đào tạo lái xe, tích hợp lên VNeID, người dân được hưởng lợi gì?" width="780" height="450" loading="lazy" decoding="async" /></a>
+              <div>
+                <h2 class="news-item__title"><a href="./detail.html">Rút ngắn thời gian cấp phép đào tạo lái xe, tích hợp lên VNeID, người dân được hưởng lợi gì?</a></h2>
+                <div class="news-item__meta"><span>Dự thảo trên tay</span><time datetime="2026-12-14T15:25:00+07:00">14/12</time><button type="button" class="btn-listen js__play" data-audio="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/14/du-thao-tren-tay-ps-14122026-1117-0953.mp3" data-title="Rút ngắn thời gian cấp phép đào tạo lái xe, tích hợp lên VNeID, người dân được hưởng lợi gì?" data-show="Dự thảo trên tay" data-cover="./images/news/57595.jpg" data-link="./detail.html" data-sec="677" data-label="Rút ngắn thời gian cấp phép đào tạo lái xe, tích hợp lên VNeID, người dân được hưởng lợi gì?" aria-label="Nghe Rút ngắn thời gian cấp phép đào tạo lái xe, tích hợp lên VNeID, người dân được hưởng lợi gì?"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="js__playText">Nghe 11 phút</span></button></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- footer -->
+    <footer id="footer">
+      <div class="wrapper">
+        <div class="footer-main">
+          <div>
+            <a href="./index.html" class="logo"><img src="./images/logo.svg" alt="VOV Giao thông" width="121" height="72" loading="lazy" /></a>
+            <p>Cơ quan chủ quản: Ban VOV Giao thông Quốc gia (Đài Tiếng nói Việt Nam)</p>
+          </div>
+          <div class="links">
+            <h2>Nghe</h2>
+            <ul>
+              <li><a href="./radio.html">Nghe đài trực tiếp</a></li>
+              <li><a href="./podcast.html">Podcast</a></li>
+              <li><a href="./radio.html#ha-noi">Lịch phát sóng</a></li>
+            </ul>
+          </div>
+          <div class="links">
+            <h2>Tòa soạn</h2>
+            <ul>
+              <li><a href="https://vovgiaothong.vn/thong-tin-toa-soan-p4.html">Thông tin tòa soạn</a></li>
+              <li><a href="./lien-he-quang-cao.html">Liên hệ quảng cáo</a></li>
+              <li><a href="mailto:noidungso@vovgiaothong.vn">noidungso@vovgiaothong.vn</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Đường dây nóng</h2>
+            <ul class="hotline">
+              <li><span>Hà Nội</span><a href="tel:02437919191">024 3791 9191</a></li>
+              <li><span>TP.HCM</span><a href="tel:02839919191">028 3991 9191</a></li>
+              <li><span>Mekong</span><a href="tel:02838309090">028 3830 9090</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-info">
+          <p>Chịu trách nhiệm nội dung: Trưởng ban Bùi Trọng Điển. Giấy phép số 03/GP-TTĐT do Bộ Thông tin và Truyền thông cấp ngày 05/01/2018.</p>
+          <p>Địa chỉ: Tầng 10, 58 Quán Sứ, Hà Nội. Ghi rõ nguồn “VOV Giao thông” khi phát hành lại thông tin từ website này.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- end footer -->
+
+    <!-- thanh phát -->
+    <section id="player" class="player" aria-label="Trình phát" hidden>
+      <div class="wrapper player__inner">
+        <button type="button" class="player__info js__openFull" aria-label="Mở nội dung đang nghe">
+          <img class="js__cover" src="./images/svg/favicon.svg" alt="" width="52" height="52" />
+          <span class="player__text"><span class="player__title js__title"></span><span class="player__show js__show"></span></span>
+        </button>
+        <div class="player__ctrl">
+          <button type="button" class="btn-icon js__back" title="Lùi 15 giây" aria-label="Lùi 15 giây"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+          <button type="button" class="btn-play js__toggle" aria-label="Phát"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <button type="button" class="btn-icon js__forward" title="Tới 30 giây" aria-label="Tới 30 giây"><svg class="icon" aria-hidden="true"><use href="#i-forward"/></svg></button>
+        </div>
+        <div class="player__seek"><span class="js__time">0:00</span><input type="range" class="range js__seek" min="0" max="1000" value="0" aria-label="Vị trí phát" /><span class="js__dur">0:00</span></div>
+        <span class="live-dot">Đang phát trực tiếp</span>
+        <div class="player__more">
+          <button type="button" class="btn-text js__speed" aria-label="Tốc độ phát">1x</button>
+          <button type="button" class="btn-icon js__sleep" title="Hẹn giờ tắt" aria-label="Hẹn giờ tắt"><svg class="icon" aria-hidden="true"><use href="#i-timer"/></svg></button>
+          <input type="range" class="range volume js__volume" min="0" max="100" value="100" aria-label="Âm lượng" />
+        </div>
+      </div>
+    </section>
+    <!-- end thanh phát -->
+
+    <!-- trình phát toàn màn hình mobile -->
+    <dialog id="player-full" class="player-full" aria-label="Đang nghe">
+      <div class="player-full__inner">
+        <div class="player-full__top">
+          <button type="button" class="btn-icon js__closeFull" aria-label="Thu nhỏ"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <span>Đang nghe</span>
+          <button type="button" class="btn-icon js__share" aria-label="Chia sẻ"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
+        </div>
+        <img class="player-full__img js__cover" src="./images/svg/favicon.svg" alt="" width="400" height="400" />
+        <p class="player-full__title js__title"></p>
+        <p class="player-full__show js__show"></p>
+        <div class="seek"><input type="range" class="range js__seek" min="0" max="1000" value="0" aria-label="Vị trí phát" /><span class="js__time">0:00</span><span class="js__dur">0:00</span></div>
+        <div class="player-full__ctrl">
+          <button type="button" class="btn-icon js__back" aria-label="Lùi 15 giây"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+          <button type="button" class="btn-play js__toggle" aria-label="Phát"><svg class="icon ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon ic-pause" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <button type="button" class="btn-icon js__forward" aria-label="Tới 30 giây"><svg class="icon" aria-hidden="true"><use href="#i-forward"/></svg></button>
+        </div>
+        <div class="player-full__opt">
+          <button type="button" class="btn-text js__speed" aria-label="Tốc độ phát">1x</button>
+          <button type="button" class="btn-text js__sleep"><span class="js__sleepText">Hẹn giờ tắt</span></button>
+        </div>
+        <div class="player-full__queue js__queueBox" hidden>
+          <p class="player-full__label fs-18">Nghe tiếp</p>
+          <ul></ul>
+        </div>
+      </div>
+    </dialog>
+    <!-- end trình phát toàn màn hình mobile -->
+
+    <!-- menu mobile -->
+    <dialog id="menu" aria-label="Menu">
+      <div class="menu-top">
+        <img src="./images/logo.svg" alt="VOV Giao thông" width="67" height="40" />
+        <button type="button" class="btn-icon js_menu_close" aria-label="Đóng menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <nav class="menu-list" aria-label="Chuyên mục">
+        <a href="./radio.html">Nghe đài</a>
+        <a href="./podcast.html">Podcast</a>
+        <a href="./multimedia.html">Multimedia</a>
+        <a href="./cate.html">Thời sự</a>
+        <a href="./cate.html">Góc nhìn</a>
+        <a href="./cate.html">Đô thị</a>
+        <a href="./cate.html">Xe++</a>
+        <a href="./cate.html">Kinh doanh</a>
+        <a href="./cate.html">Thế giới</a>
+        <a href="./cate.html">Sống++</a>
+        <a href="./cate.html">Diễn đàn</a>
+        <a href="./lien-he-quang-cao.html">Liên hệ quảng cáo</a>
+      </nav>
+      <div class="menu-hotline">
+        <p class="player-full__label fs-18">Đường dây nóng</p>
+        <ul class="hotline">
+          <li><span>Hà Nội</span><a href="tel:02437919191">024 3791 9191</a></li>
+          <li><span>TP.HCM</span><a href="tel:02839919191">028 3991 9191</a></li>
+          <li><span>Mekong</span><a href="tel:02838309090">028 3830 9090</a></li>
+        </ul>
+      </div>
+    </dialog>
+    <!-- end menu mobile -->
+
+    <!-- footer sticky mobile -->
+    <nav id="bottom-bar" aria-label="Điều hướng nhanh">
+      <a href="./index.html"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Trang chủ</span></a>
+      <a href="./radio.html"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg><span>Nghe đài</span></a>
+      <a href="./podcast.html"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>Podcast</span></a>
+      <a href="./cate.html"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg><span>Tin tức</span></a>
+      <a href="./multimedia.html"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Media</span></a>
+    </nav>
+    <!-- end footer sticky mobile -->
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>
+

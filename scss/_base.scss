@@ -1,0 +1,501 @@
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+body {
+  font-family: $font;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $text;
+  background-color: $white;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+
+  &.has-player {
+    padding-bottom: 84px;
+  }
+}
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  line-height: inherit;
+  padding: 0;
+  margin: 0;
+}
+label,
+button {
+  cursor: pointer;
+}
+a {
+  text-decoration: unset;
+  color: inherit;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+strong {
+  font-weight: 700;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid $blue-bright;
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  color: $ink;
+  font-weight: 700;
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+h1 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/*=========================================================================== layout*/
+.wrapper {
+  max-width: $wrapper + 48px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.section {
+  padding-top: 72px;
+}
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: $white;
+  color: $blue;
+  border-radius: $radius-s;
+
+  &:focus {
+    top: 12px;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.d-flex {
+  display: flex;
+}
+.align-items-center {
+  align-items: center;
+}
+.d-mb {
+  display: none !important;
+}
+/*=========================================================================== chữ*/
+.fs-13 {
+  font-size: 0.8125rem;
+}
+.fs-14 {
+  font-size: 0.875rem;
+}
+.fs-16 {
+  font-size: 1rem;
+}
+.fs-18 {
+  font-size: 1.125rem;
+}
+.fs-20 {
+  font-size: 1.25rem;
+}
+.fs-24 {
+  font-size: 1.5rem;
+}
+.fs-32 {
+  font-size: 2rem;
+}
+.fs-40 {
+  font-size: 2.5rem;
+}
+.text-muted {
+  color: $muted;
+}
+.fix-text2,
+.fix-text3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.fix-text3 {
+  -webkit-line-clamp: 3;
+}
+/*=========================================================================== tiêu đề khối*/
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+
+  &__title {
+    font-size: 1.75rem;
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
+  }
+  &__more {
+    flex-shrink: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: $blue;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+/*=========================================================================== ảnh*/
+.thumb-item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: $radius;
+  background: $tint-2;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  &.thumb-5x3 {
+    aspect-ratio: 5 / 3;
+  }
+  &.thumb-16x9 {
+    aspect-ratio: 16 / 9;
+  }
+  &.thumb-4x3 {
+    aspect-ratio: 4 / 3;
+  }
+  &.thumb-1x1 {
+    aspect-ratio: 1;
+  }
+}
+a.thumb-item:hover img {
+  transform: scale(1.03);
+}
+.link:hover {
+  color: $blue-bright;
+}
+/*=========================================================================== icon, nút*/
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+
+  &--primary {
+    background: $blue;
+    color: $white;
+
+    &:hover {
+      background: $blue-dark;
+    }
+  }
+  &--red {
+    background: $red-dark;
+    color: $white;
+
+    &:hover {
+      background: #b01020;
+    }
+  }
+  &--light {
+    background: $tint;
+    color: $blue;
+
+    &:hover {
+      background: $tint-2;
+    }
+  }
+}
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: $ink;
+  flex-shrink: 0;
+
+  &:hover {
+    background: $tint;
+  }
+}
+// nút phát: đổi icon theo trạng thái .is-playing
+.ic-play,
+.ic-pause {
+  fill: currentColor;
+  stroke: none;
+}
+.ic-pause,
+.is-playing > .ic-play {
+  display: none;
+}
+.is-playing > .ic-pause {
+  display: block;
+}
+.btn-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $tint;
+  color: $blue;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover,
+  &.is-playing {
+    background: $blue;
+    color: $white;
+  }
+}
+// nút "Nghe" gắn cạnh tin có bản audio
+.btn-listen {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $blue;
+  white-space: nowrap;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+  &:after {
+    content: "";
+    position: absolute;
+    inset: -12px -8px;
+  }
+  &:hover,
+  &.is-playing {
+    color: $red-dark;
+  }
+}
+// chữ O trong logo chính là nút nghe đài
+.btn-disc {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: url("../images/svg/disc.svg") center / 100% 100% no-repeat;
+  }
+  &:after {
+    background-image: url("../images/svg/disc-play.svg");
+    transition: transform 0.2s;
+  }
+  &:hover:after {
+    transform: scale(1.08);
+  }
+  &.is-playing {
+    &:before {
+      animation: disc-spin 8s linear infinite;
+    }
+    &:after {
+      background-image: url("../images/svg/disc-pause.svg");
+    }
+  }
+}
+@keyframes disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $red-dark;
+  font-weight: 600;
+
+  &:before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $red;
+  }
+}
+/*=========================================================================== chip lọc*/
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 0;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+.chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: $tint;
+  color: $ink;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background 0.2s;
+
+  &:hover {
+    background: $tint-2;
+  }
+  &.active {
+    background: $blue;
+    color: $white;
+  }
+}
+/*=========================================================================== tin*/
+.news-item {
+  &__title {
+    font-size: 1.125rem;
+    margin-top: 14px;
+
+    a:hover {
+      color: $blue-bright;
+    }
+  }
+  &__des {
+    margin-top: 8px;
+    color: $muted;
+  }
+  &__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: $muted;
+  }
+  &--row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 28px;
+    align-items: start;
+
+    .news-item__title {
+      margin-top: 0;
+      font-size: 1.3125rem;
+    }
+  }
+}
+.rank-list {
+  counter-reset: rank;
+
+  li {
+    counter-increment: rank;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    align-items: baseline;
+    padding: 16px 0;
+    border-top: 1px solid $line;
+
+    &:before {
+      content: counter(rank);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-stretch: 120%;
+      line-height: 1;
+      color: $red;
+    }
+    &:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+  a {
+    color: $ink;
+    font-weight: 600;
+    line-height: 1.4;
+
+    &:hover {
+      color: $blue-bright;
+    }
+  }
+}
+.side-title {
+  font-size: 1.25rem;
+  font-stretch: 112%;
+  margin-bottom: 20px;
+}

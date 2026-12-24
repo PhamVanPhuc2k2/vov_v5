@@ -1,0 +1,142 @@
+.detail-main {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 320px;
+  justify-content: space-between;
+  gap: 64px;
+  padding-top: 40px;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.9375rem;
+  color: $muted;
+
+  a {
+    color: $blue;
+    font-weight: 600;
+  }
+}
+.detail-title {
+  margin-top: 16px;
+  font-size: 2.625rem;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+.detail-sapo {
+  margin-top: 18px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: $ink;
+}
+.detail-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+  color: $muted;
+  font-size: 0.9375rem;
+
+  .tools {
+    display: flex;
+    margin-left: auto;
+  }
+}
+// thanh nghe bài viết
+.detail-audio {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: $radius;
+  background: $tint;
+
+  .btn-play {
+    width: 52px;
+    height: 52px;
+    background: $blue;
+    color: $white;
+
+    &:hover {
+      background: $blue-dark;
+    }
+  }
+  strong {
+    display: block;
+    color: $ink;
+  }
+}
+// tóm tắt: đọc nhanh, cũng là đoạn AI hay trích dẫn
+.summary {
+  margin-top: 28px;
+  padding-left: 20px;
+  border-left: 3px solid $red;
+
+  &__title {
+    font-size: 1.125rem;
+  }
+  li {
+    margin-top: 10px;
+    color: $ink;
+  }
+}
+.detail-content {
+  margin-top: 32px;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+
+  > * + * {
+    margin-top: 1.25em;
+  }
+  figure {
+    margin-top: 32px;
+    margin-bottom: 32px;
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: $radius;
+    }
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: $muted;
+  }
+  &.plusSize {
+    font-size: 1.375rem;
+  }
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 36px;
+}
+.comment-form {
+  margin-top: 56px;
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    margin-bottom: 16px;
+    padding: 16px 18px;
+    border: 1px solid $line;
+    border-radius: $radius;
+    line-height: 1.5;
+    resize: vertical;
+  }
+}
+.sticky-box {
+  position: sticky;
+  top: 108px;
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 28px;
+}

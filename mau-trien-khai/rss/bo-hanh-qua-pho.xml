@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Bộ hành qua phố</title>
+    <link>https://vovgiaothong.vn/bo-hanh-qua-pho/</link>
+    <atom:link href="https://vovgiaothong.vn/rss/bo-hanh-qua-pho.xml" rel="self" type="application/rss+xml" />
+    <description>Đi bộ qua những con phố, góc chợ, chuyến tàu và kể lại chuyện đời thường ở đó.</description>
+    <language>vi</language>
+    <copyright>VOV Giao thông</copyright>
+    <itunes:author>VOV Giao thông</itunes:author>
+    <itunes:owner><itunes:name>VOV Giao thông</itunes:name><itunes:email>noidungso@vovgiaothong.vn</itunes:email></itunes:owner>
+    <itunes:image href="https://vovgiaothong.vn/images/podcast/bia-bo-hanh-qua-pho.jpg" />
+    <itunes:category text="Society &amp; Culture" />
+    <itunes:explicit>false</itunes:explicit>
+    <item>
+      <title>Quà quê vào phố</title>
+      <link>https://vovgiaothong.vn/podcast/qua-que-vao-pho-d58016.html</link>
+      <guid isPermaLink="true">https://vovgiaothong.vn/podcast/qua-que-vao-pho-d58016.html</guid>
+      <pubDate>Thu, 24 Dec 2026 07:43:00 +0700</pubDate>
+      <description>Bốn giờ sáng, khi phố còn ngủ, những chuyến quà quê đã hối hả vào Hà Nội. Dọc đường Nguyên Hồng, chiếc xe chở đầy rau củ tấp vào bên lề, đôi quang gánh trĩu vai những người phụ nữ thoăn thoắt dỡ hàng, gọi nhau giữa sớm mai.</description>
+      <enclosure url="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/23/bo-hanh-qua-pho-24122026-511-podcast-1708.mp3" length="7479165" type="audio/mpeg" />
+      <itunes:duration>311</itunes:duration>
+    </item>
+    <item>
+      <title>Đường tàu nối hai chiều lịch sử (Bài 4): Men theo đường tàu</title>
+      <link>https://vovgiaothong.vn/podcast/duong-tau-noi-hai-chieu-lich-su-bai-4-men-theo-duong-tau-d57903.html</link>
+      <guid isPermaLink="true">https://vovgiaothong.vn/podcast/duong-tau-noi-hai-chieu-lich-su-bai-4-men-theo-duong-tau-d57903.html</guid>
+      <pubDate>Tue, 22 Dec 2026 11:40:00 +0700</pubDate>
+      <description>Mỗi con đường có nhiều ngã rẽ, có thể dẫn tới nhiều điểm đến. Nhưng nếu cứ men theo đường tàu mà bước thì sẽ chỉ có một con đường, dẫn bạn tới đích một cách rõ ràng và đơn giản nhất.</description>
+      <enclosure url="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/21/men-theo-duong-tau-2212-2133.mp3" length="5494491" type="audio/mpeg" />
+      <itunes:duration>343</itunes:duration>
+    </item>
+    <item>
+      <title>Ngẩng đầu nhìn phố</title>
+      <link>https://vovgiaothong.vn/podcast/ngang-dau-nhin-pho-d57711.html</link>
+      <guid isPermaLink="true">https://vovgiaothong.vn/podcast/ngang-dau-nhin-pho-d57711.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:30:00 +0700</pubDate>
+      <description>Trên phố, đôi khi gặp một người quen vừa đi ngang, ánh mắt định chào nhau hay nụ cười thoáng qua cũng đủ tạo nên khoảnh khắc đáng nhớ. Nhưng nếu cứ cúi xuống nhìn màn hình điện thoại, có thể chúng ta sẽ chẳng kịp nhận ra.</description>
+      <enclosure url="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/16/bo-hanh-qua-pho-17122026-556-podcast-1711.mp3" length="8582153" type="audio/mpeg" />
+      <itunes:duration>357</itunes:duration>
+    </item>
+    <item>
+      <title>Đường tàu nối hai chiều lịch sử (Bài 3): Bảng tên trăm năm kể chuyện</title>
+      <link>https://vovgiaothong.vn/podcast/duong-tau-noi-hai-chieu-lich-su-bai-3-bang-ten-tram-nam-ke-chuyen-d57638.html</link>
+      <guid isPermaLink="true">https://vovgiaothong.vn/podcast/duong-tau-noi-hai-chieu-lich-su-bai-3-bang-ten-tram-nam-ke-chuyen-d57638.html</guid>
+      <pubDate>Wed, 16 Dec 2026 07:51:00 +0700</pubDate>
+      <description>124 năm qua, cầu Long Biên như một chứng nhân lịch sử lặng lẽ, bền bỉ ghi dấu những đổi thay trên mảnh đất Thủ đô ở cả hai bên bờ sông Hồng.</description>
+      <enclosure url="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/15/15122026bo-hanh-qua-pho_545_bang-ten-tram-nam-ke-chuyen-0933.mp3" length="5530436" type="audio/mpeg" />
+      <itunes:duration>346</itunes:duration>
+    </item>
+    <item>
+      <title>Chợ phiên trong lòng phố</title>
+      <link>https://vovgiaothong.vn/podcast/cho-phien-trong-long-pho-d57454.html</link>
+      <guid isPermaLink="true">https://vovgiaothong.vn/podcast/cho-phien-trong-long-pho-d57454.html</guid>
+      <pubDate>Thu, 10 Dec 2026 09:07:00 +0700</pubDate>
+      <description>Một khu chợ giữa lòng phố, nơi những món hàng không nằm trên sạp. Người mang vài con gà nhà nuôi, ai đó đem theo đàn chó, mèo để bán.</description>
+      <enclosure url="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/09/bo-hanh-qua-pho-10122026-555-podcast-1702.mp3" length="8536083" type="audio/mpeg" />
+      <itunes:duration>355</itunes:duration>
+    </item>
+    <item>
+      <title>Đường tàu nối hai chiều lịch sử (Bài 2): Những nhịp cầu đã mất</title>
+      <link>https://vovgiaothong.vn/podcast/duong-tau-noi-hai-chieu-lich-su-bai-2-nhung-nhip-cau-da-mat-d57391.html</link>
+      <guid isPermaLink="true">https://vovgiaothong.vn/podcast/duong-tau-noi-hai-chieu-lich-su-bai-2-nhung-nhip-cau-da-mat-d57391.html</guid>
+      <pubDate>Tue, 08 Dec 2026 20:33:00 +0700</pubDate>
+      <description>Cầu Long Biên hôm nay không còn là cây cầu duy nhất nối hai bờ Nam-Bắc sông Hồng, nhưng vẫn là cây cầu duy nhất còn hiện diện những dấu tích nối hai chiều lịch sử của một Hà Nội đầy anh dũng trong quá khứ với một Hà Nội thật bình yên của hôm nay và tương lai.</description>
+      <enclosure url="https://i.ex-cdn.com/vovgiaothong.vn/files/audio/2026/12/07/08122026bo-hanh-qua-pho_549_nhung-nhip-cau-da-matok-2112.mp3" length="5598145" type="audio/mpeg" />
+      <itunes:duration>350</itunes:duration>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,419 @@
+/*=========================================================================== bìa chương trình*/
+// Mỗi chương trình một sắc trong bảng màu logo; ảnh nằm trong vòng tròn như chữ O
+.cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: $radius;
+  container-type: inline-size;
+  background: $blue;
+  color: $white;
+
+  &__name {
+    position: absolute;
+    z-index: 1;
+    left: 8%;
+    right: 8%;
+    top: 8%;
+    font-size: 13cqw;
+    font-weight: 800;
+    font-stretch: 122%;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  img {
+    position: absolute;
+    right: -16%;
+    bottom: -20%;
+    width: 78%;
+    height: 78%;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  &--bright {
+    background: $blue-bright;
+  }
+  &--ink {
+    background: $ink;
+  }
+  &--red {
+    background: $red-dark;
+  }
+  &--sky {
+    background: $tint-2;
+    color: $blue-dark;
+  }
+  &--rose {
+    background: $rose;
+    color: $red-dark;
+  }
+}
+a:hover > .cover img,
+a.cover:hover img {
+  transform: scale(1.06);
+}
+.show-item {
+  display: block;
+
+  &__des {
+    margin-top: 12px;
+    color: $text;
+    font-size: 0.9375rem;
+  }
+  &__date {
+    margin-top: 4px;
+    color: $muted;
+    font-size: 0.875rem;
+  }
+}
+.show-slide {
+  // trượt bằng cuộn ngang của trình duyệt, không cần thư viện
+  --gap: 24px;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  // chừa chỗ phía trên để bìa nhấc lên khi hover không bị cắt mất góc bo
+  margin-top: -10px;
+  padding-top: 10px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  li {
+    flex: 0 0 calc((100% - var(--gap) * 4) / 5);
+    scroll-snap-align: start;
+  }
+}
+.slide-nav {
+  display: flex;
+  gap: 4px;
+
+  button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+.show-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 28px;
+}
+/*=========================================================================== tập podcast*/
+.episode-lead {
+  &__title {
+    margin-top: 20px;
+    font-size: 1.75rem;
+  }
+  &__des {
+    margin-top: 10px;
+  }
+  &__action {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 20px;
+  }
+}
+.episode {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid $line;
+
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .thumb-item {
+    border-radius: $radius-s;
+  }
+  &__title {
+    font-size: 1.0625rem;
+    line-height: 1.38;
+
+    a:hover {
+      color: $blue-bright;
+    }
+  }
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: $muted;
+
+    a {
+      color: $blue;
+      font-weight: 600;
+    }
+  }
+  &__bar {
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background: $tint-2;
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      background: $red;
+    }
+  }
+}
+.podcast-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 64px;
+  align-items: center;
+  padding-top: 40px;
+
+  &__title {
+    margin-top: 14px;
+    font-size: 3.25rem;
+    font-stretch: 116%;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+  }
+  &__des {
+    margin-top: 18px;
+    max-width: 54ch;
+    font-size: 1.125rem;
+  }
+  .episode-lead__action {
+    margin-top: 28px;
+  }
+}
+.show-link {
+  color: $red-dark;
+  font-weight: 700;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+/*=========================================================================== nghe theo quãng đường*/
+.trip {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+  align-items: start;
+  padding: 56px;
+  border-radius: 24px;
+  background: $tint;
+
+  &__title {
+    font-size: 2.25rem;
+    font-stretch: 114%;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  &__des {
+    margin-top: 12px;
+  }
+  .chips {
+    margin: 24px 0;
+  }
+  .chip {
+    background: $white;
+    font-weight: 600;
+
+    &:hover {
+      background: $tint-2;
+    }
+    &.active {
+      background: $blue;
+    }
+  }
+  .episode {
+    border-color: $tint-2;
+  }
+  .btn-play {
+    background: $white;
+
+    &:hover,
+    &.is-playing {
+      background: $blue;
+    }
+  }
+}
+.podcast-latest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 72px;
+
+  .chips {
+    margin-bottom: 24px;
+  }
+}
+.series {
+  & + & {
+    margin-top: 48px;
+  }
+  &__title {
+    font-size: 1.25rem;
+    font-stretch: 110%;
+  }
+  &__des {
+    margin: 6px 0 14px;
+    font-size: 0.9375rem;
+    color: $muted;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 44px;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid $line;
+  }
+  .num {
+    font-size: 0.875rem;
+    color: $muted;
+  }
+  a {
+    color: $ink;
+    font-weight: 600;
+    line-height: 1.4;
+
+    &:hover {
+      color: $blue-bright;
+    }
+  }
+}
+/*=========================================================================== trang chương trình*/
+.show-head {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 16px 56px;
+  align-items: end;
+  padding-top: 40px;
+
+  .cover {
+    grid-row: 1 / 3;
+  }
+  &__title {
+    font-size: 3.5rem;
+    font-stretch: 120%;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  &__des {
+    max-width: 56ch;
+    font-size: 1.125rem;
+  }
+}
+.show-body {
+  max-width: 860px;
+
+  .episode {
+    grid-template-columns: 140px minmax(0, 1fr) auto;
+    gap: 28px;
+    padding: 24px 0;
+
+    &__title {
+      font-size: 1.25rem;
+    }
+    &__des {
+      margin-top: 8px;
+      color: $muted;
+    }
+  }
+}
+/*=========================================================================== trang tập*/
+.episode-page {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+  padding-top: 40px;
+
+  &__title {
+    margin-top: 12px;
+    font-size: 3rem;
+    font-stretch: 114%;
+    letter-spacing: -0.025em;
+    line-height: 1.16;
+  }
+}
+.inline-player {
+  margin-top: 28px;
+
+  &__ctrl {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .btn-play {
+    width: 68px;
+    height: 68px;
+    background: $blue;
+    color: $white;
+
+    .icon {
+      width: 28px;
+      height: 28px;
+    }
+    &:hover {
+      background: $blue-dark;
+    }
+  }
+}
+.seek {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 0.875rem;
+  color: $muted;
+  font-variant-numeric: tabular-nums;
+
+  .range {
+    grid-column: 1 / -1;
+  }
+}
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  background: linear-gradient($blue, $blue) 0 50% / var(--p, 0%) 5px no-repeat, linear-gradient($tint-2, $tint-2) 0 50% / 100% 5px no-repeat;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $blue;
+  }
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: $blue;
+  }
+  &:disabled {
+    cursor: default;
+  }
+}
+.podcast-name {
+  padding-top: 32px;
+  margin-bottom: -16px;
+  font-size: 1.25rem;
+  font-stretch: 112%;
+}
+.show-head .breadcrumb {
+  margin-bottom: 8px;
+}

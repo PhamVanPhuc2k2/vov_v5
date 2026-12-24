@@ -1,0 +1,420 @@
+/*=========================================================================== vị trí quảng cáo*/
+// Mã vùng giữ như site cũ: zone-{trang}-{vị trí}. --pc chỉ hiện trên máy tính, --mb chỉ hiện trên điện thoại và máy tính bảng.
+.ad {
+  text-align: center;
+
+  // vùng chưa có quảng cáo thì không để lại khoảng trống
+  &:not(:has(img, iframe, video, ins, .ad__hold)) {
+    display: none;
+  }
+  &:before {
+    content: "Quảng cáo";
+    display: block;
+    margin-bottom: 6px;
+    color: $muted;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+  &__body {
+    a {
+      display: inline-block;
+      max-width: 100%;
+      vertical-align: top;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: $radius-s;
+    }
+  }
+  // khung giữ chỗ, chỉ dùng trong bản mẫu
+  &__hold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    border-radius: $radius-s;
+    background: $tint;
+    color: $muted;
+    font-size: 0.875rem;
+  }
+  &--mb {
+    display: none;
+    margin-top: 40px;
+  }
+  &--top {
+    margin-top: 0;
+    padding: 10px 16px;
+  }
+}
+// quảng cáo ngang nằm giữa header và nội dung, hoặc trong bài
+.detail-main .ad--pc,
+#main > .ad--pc:first-child {
+  margin-top: 32px;
+}
+// trong cột phải thì thẳng lề trái với các khối khác
+aside .ad {
+  text-align: left;
+}
+.ad-side,
+.home-news aside,
+.podcast-latest aside {
+  .ad + .ad {
+    margin-top: 32px;
+  }
+}
+.home-news aside .ad,
+.podcast-latest aside .ad {
+  margin-top: 40px;
+}
+.home-more,
+.show-main,
+.media-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 64px;
+}
+.home-more .home-cates {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+// 5 ảnh: một ảnh lớn kèm hai ảnh bên cạnh, hai ảnh hàng dưới
+.media-main .photo-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  .news-item {
+    grid-column: span 2;
+
+    &:first-child {
+      grid-column: span 4;
+    }
+    &:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+  }
+}
+// quảng cáo chen giữa danh sách không làm mất khoảng cách và đường kẻ của mục kế tiếp
+.podcast-latest .ad + .series {
+  margin-top: 48px;
+}
+.ad + .episode {
+  border-top: 1px solid $line;
+}
+// lưới 2 cột: bỏ tin thứ 9 cho chẵn hàng
+@media (min-width: 641px) and (max-width: 1200px) {
+  .home-news__grid .news-item:nth-child(9) {
+    display: none;
+  }
+}
+@include maxw(992px) {
+  li.ad--mb {
+    margin: 12px 0 28px;
+  }
+  .ad--pc,
+  .ad-side {
+    display: none;
+  }
+  .ad--mb {
+    display: block;
+  }
+  .home-more,
+  .show-main,
+  .media-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .media-main .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .news-item,
+    .news-item:nth-child(n + 4) {
+      grid-column: auto;
+    }
+    .news-item:first-child {
+      grid-column: span 2;
+    }
+  }
+}
+/*=========================================================================== trang liên hệ quảng cáo*/
+.ad-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+
+  &__contact {
+    flex-shrink: 0;
+    text-align: center;
+
+    p {
+      margin-top: 8px;
+      font-size: 0.9375rem;
+    }
+  }
+}
+.ad-demo {
+  margin-top: 40px;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+  &__device {
+    flex-shrink: 0;
+    display: flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: $tint;
+
+    button {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      color: $ink;
+      font-weight: 600;
+      transition: background 0.25s, color 0.25s;
+
+      &.active {
+        background: $blue;
+        color: $white;
+      }
+    }
+  }
+  &__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 40px;
+    margin-top: 24px;
+  }
+  &__stage {
+    height: 720px;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    border-radius: $radius;
+    background: $tint-2;
+  }
+  &__screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: $radius-s;
+    background: $white;
+
+    iframe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border: 0;
+      transform-origin: 0 0;
+      transition: opacity 0.3s;
+    }
+    &.is-wait iframe {
+      opacity: 0;
+    }
+  }
+  &__stage[data-device="mb"] &__screen {
+    width: 390px;
+    max-width: 100%;
+    border-radius: 28px;
+  }
+  &__list {
+    margin-top: 12px;
+
+    li + li {
+      border-top: 1px solid $line;
+    }
+    button {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      width: 100%;
+      padding: 12px 8px;
+      border-radius: $radius-s;
+      text-align: left;
+      color: $ink;
+      font-weight: 500;
+      line-height: 1.35;
+      transition: background 0.2s;
+
+      &:hover {
+        background: $tint;
+      }
+    }
+    b {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: $tint;
+      color: $blue;
+      transition: background 0.2s, color 0.2s;
+    }
+    small {
+      display: block;
+      margin-top: 2px;
+      color: $muted;
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+    button[aria-pressed="true"] b {
+      background: $red-dark;
+      color: $white;
+    }
+  }
+}
+.ad-table {
+  & + & {
+    margin-top: 48px;
+  }
+  table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 13px 16px 13px 0;
+    border-bottom: 1px solid $line;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    color: $muted;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  tbody th {
+    width: 80px;
+    color: $ink;
+  }
+  td:nth-child(2) {
+    width: 32%;
+  }
+  .num {
+    width: 16%;
+    white-space: nowrap;
+  }
+}
+// trang đang nằm trong khung demo: làm nổi các vị trí quảng cáo
+.is-ad-demo {
+  .ad:before {
+    content: attr(data-label);
+    color: $red-dark;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .ad__body {
+    a,
+    .ad__hold {
+      outline: 3px solid $red;
+      outline-offset: 3px;
+      border-radius: $radius-s;
+    }
+  }
+  .ad.is-focus .ad__body {
+    a,
+    .ad__hold {
+      animation: ad-focus 0.6s $ease 3;
+    }
+  }
+}
+@keyframes ad-focus {
+  50% {
+    outline-offset: 12px;
+  }
+}
+@include maxw(992px) {
+  .ad-head {
+    flex-direction: column;
+    align-items: flex-start;
+
+    &__contact {
+      text-align: left;
+    }
+  }
+  .ad-demo {
+    &__bar {
+      flex-direction: column;
+      align-items: stretch;
+
+      .chips {
+        min-width: 0;
+      }
+    }
+    &__device button {
+      flex: 1;
+    }
+    &__main {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    // chọn vị trí trước, xem khung ngay bên dưới
+    &__side {
+      order: -1;
+      min-width: 0;
+    }
+    &__list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &[hidden] {
+        display: none;
+      }
+      li {
+        flex: 0 0 210px;
+
+        & + li {
+          border-top: 0;
+        }
+      }
+      button {
+        height: 100%;
+        padding: 10px;
+        border: 1px solid $line;
+      }
+    }
+    &__stage {
+      height: 600px;
+      padding: 12px;
+    }
+  }
+}
+@include maxw(640px) {
+  .ad-table {
+    thead {
+      display: none;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 2px 8px;
+      padding: 14px 0;
+      border-bottom: 1px solid $line;
+    }
+    th,
+    td,
+    td:nth-child(2),
+    .num {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+    td:nth-child(2) {
+      color: $ink;
+      font-weight: 500;
+    }
+    td:last-child {
+      grid-column: 2 / -1;
+      color: $muted;
+      font-size: 0.875rem;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+.search-page {
+  max-width: 860px;
+
+  .search-box {
+    margin-top: 24px;
+  }
+  .chips {
+    margin-top: 16px;
+  }
+}
+.search-result {
+  margin-top: 32px;
+
+  .news-item {
+    grid-template-columns: 200px 1fr;
+    padding: 24px 0;
+    border-top: 1px solid $line;
+  }
+}
